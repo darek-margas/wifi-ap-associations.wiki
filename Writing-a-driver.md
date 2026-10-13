@@ -102,6 +102,12 @@ Presence is decided from these lists, so a wrong empty list sends people away. H
 - **MACs** upper case with colons: `normalize_mac()`.
 - **Extras never break presence.** Signal, connected time and device details are nice to
   have: if reading them fails, leave them `None` and still return the clients.
+- **Carried values expire.** A value kept from an earlier read (a signal a read missed,
+  a detail read in turns) is stored as a `cisco_wlc.ClientReading` with the time it was
+  measured and the AP it was measured on. It applies only on that AP and only for a
+  limited time, its connected time grows by its age, and a fresh measurement always
+  replaces it. Never copy a value that was itself carried: an old reading would then
+  look current for as long as the client stays.
 
 ## Controllers: many APs, one read
 
@@ -111,8 +117,10 @@ Home Assistant polls all APs at the same moment, so read the controller once for
 them: `cisco_wlc.SharedReads` runs one read per controller (keyed by its address and
 credentials), lets the other APs join it, reuses a success for a few seconds, shares a
 failure only with polls already waiting, and stops a read after its timeout. Its
-`last(key)` keeps the previous read for a few minutes, for data gathered over several
-reads (the Cisco SSH driver reads client details in turns, a few per poll). The
+`last(key)` keeps the previous read for a few minutes, for data carried from one read
+to the next: the Cisco SSH driver's client details, read in turns a few per poll, and
+the Cisco SNMP driver's last measured signal for a client a read misses
+(`ControllerData.readings`). The
 controller model (`ControllerData`, `poll_result()`) is shared by both Cisco drivers, so
 SSH and SNMP give the same results.
 
