@@ -23,3 +23,5 @@ supported access points, installation, the Python API and the command-line tools
 - New access point models start as a
   [report](https://github.com/darek-margas/wifi-association-presence#help-add-your-access-point)
   in an issue of the integration.
+- [Discussions](https://github.com/darek-margas/wifi-association-presence/discussions) of the integration, one per type of access point: what is being
+  built and what needs testing.
