@@ -8,6 +8,10 @@ The [README](https://github.com/darek-margas/wifi-ap-associations#readme) covers
 supported access points, installation, the Python API and the command-line tools
 (`wifi-ap-probe`, `wifi-ap-collect`). This wiki is for contributors.
 
+It also holds the integration's presence rules (`presence`, `coverage`, `tracker`), so a
+program without Home Assistant decides home and away the same way; the README's
+*Presence across polls* section shows how.
+
 ## Pages
 
 - [Writing a driver](Writing-a-driver): the driver interface, controller drivers,
