@@ -64,7 +64,7 @@ Import the module at the bottom of the package's `__init__.py`, next to the othe
 | `WATCHES`, `async_watch(on_change)`, `watch_key()` | Instant arrivals: the driver keeps the device's change feed open and calls `on_change()` when the clients may have changed, so the program polls at once. Runs until cancelled, raises `AccessPointError` when the feed ends (the caller retries later). Nothing in the event is trusted. Drivers with equal `watch_key()` share one watch (default: one per AP). MikroTik uses `print follow-only`. |
 | `BLOCKING_IMPORTS` | Modules the driver imports on its first poll that load files from disk (`pysnmp...`). Programs with an event loop import them in a worker thread first. |
 | `OWN_DEVICE`, `device_mac()` | `OWN_DEVICE = False` for an AP another integration already registers as a device; `device_mac()` returns its MAC so that device's area is used. |
-| `SOURCE` | For drivers that read through another Home Assistant integration (UniFi): the data source the integration passes as the constructor's second argument. |
+| `SOURCE` | For drivers that read through another Home Assistant integration (UniFi, TP-Link Omada): the data source the integration passes as the constructor's second argument. |
 
 ### Settings: `DriverField`
 
@@ -112,7 +112,7 @@ Presence is decided from these lists, so a wrong empty list sends people away. H
 
 ## Controllers: many APs, one read
 
-When a controller lists the clients of all its APs (Cisco 9800, UniFi), each AP is still
+When a controller lists the clients of all its APs (Cisco 9800, UniFi, Omada), each AP is still
 one configured access point, with the controller's address and login plus the AP's name.
 Home Assistant polls all APs at the same moment, so read the controller once for all of
 them: `cisco_wlc.SharedReads` runs one read per controller (keyed by its address and
