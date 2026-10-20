@@ -57,6 +57,7 @@ Import the module at the bottom of the package's `__init__.py`, next to the othe
 | `FIELDS` | The settings, in the order they are asked for (see below). |
 | `SIGNAL_UNIT` | `"dBm"` (e.g. -67) or `"%"` (0-100). |
 | `REPORTS` | The `AccessPointInfo` fields the driver can fill. Sensors for the others aren't created, so an AP doesn't show sensors that are always unknown. Default: all. |
+| `CLIENT_DETAILS` | Which of a client's `band` and `signal` the driver fills in (default: both). A driver whose AP lists only MACs sets `frozenset()`, and per-band counts and signal sensors aren't created for its APs. |
 | `EXPERIMENTAL` | Shown as experimental in the type list. Drop it once a tester confirms the driver. |
 | `UNIQUE_FIELD` | The setting that names the AP within its type (default `host`); also the field a bad value is reported on. |
 | `IDENTITY_FIELDS` | The settings that together identify one physical AP across all types (default: `UNIQUE_FIELD` alone). `identity(config)` compares them, case-insensitive. Controller drivers use `("host", "ap_name")`: two controllers may each have an `AP01`, while one AP added through two drivers is a duplicate. |
