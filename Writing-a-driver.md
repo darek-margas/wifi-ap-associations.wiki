@@ -65,7 +65,8 @@ Import the module at the bottom of the package's `__init__.py`, next to the othe
 | `WATCHES`, `async_watch(on_change)`, `watch_key()` | Instant arrivals: the driver keeps the device's change feed open and calls `on_change()` when the clients may have changed, so the program polls at once. Runs until cancelled, raises `AccessPointError` when the feed ends (the caller retries later). Nothing in the event is trusted. Drivers with equal `watch_key()` share one watch (default: one per AP). MikroTik uses `print follow-only`. |
 | `BLOCKING_IMPORTS` | Modules the driver imports on its first poll that load files from disk (`pysnmp...`). Programs with an event loop import them in a worker thread first. |
 | `OWN_DEVICE`, `device_mac()` | `OWN_DEVICE = False` for an AP another integration already registers as a device; `device_mac()` returns its MAC so that device's area is used. |
-| `SOURCE` | For drivers that read through another Home Assistant integration (UniFi, TP-Link Omada): the data source the integration passes as the constructor's second argument. |
+| `LISTS_ACCESS_POINTS`, `async_list_access_points(config)` | For controller drivers: list the controller's access points as `(value, label)` for the access point setting (`UNIQUE_FIELD`), given the other settings; Home Assistant's form then offers them as a list. |
+| `async_close()` | Release what the driver keeps open between polls (e.g. a controller session, see `http_controller`). Programs call it when they stop using the driver. A driver logs in itself: Home Assistant doesn't let a custom integration borrow another integration's session. |
 
 ### Settings: `DriverField`
 
