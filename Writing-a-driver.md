@@ -67,6 +67,7 @@ Import the module at the bottom of the package's `__init__.py`, next to the othe
 | `OWN_DEVICE`, `device_mac()` | `OWN_DEVICE = False` for an AP another integration already registers as a device; `device_mac()` returns its MAC so that device's area is used. |
 | `MAC_FIELDS` | Settings holding a MAC address (e.g. `("ap_mac",)`): `identity()` compares them normalized, so the same AP written with dashes or colons is one AP. |
 | `LISTS_ACCESS_POINTS`, `async_list_access_points(config)` | For controller drivers: list the controller's access points as `(value, label)` for the access point setting (`UNIQUE_FIELD`), given the other settings; Home Assistant's form then offers them as a list. |
+| `RESTARTS`, `async_restart()` | Reboot the AP (in Home Assistant, a Restart button on its device). Return once the AP took the command, and raise `AccessPointError` if it didn't: check that it actually goes down, because an AP can accept a reboot and ignore it (a DAP's console `reboot` and SNMP restart object both do). Only with a tester who has pressed it on real hardware. D-Link (`dlink_dap_web`) and OpenWrt are the examples. |
 | `async_close()` | Release what the driver keeps open between polls (e.g. a controller session, see `http_controller`). Programs call it when they stop using the driver. A driver logs in itself: Home Assistant doesn't let a custom integration borrow another integration's session. |
 
 ### Settings: `DriverField`
